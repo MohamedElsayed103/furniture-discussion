@@ -1,39 +1,22 @@
 // Checkout Page JavaScript
-
 let orderData = {};
+const getCart = () => JSON.parse(localStorage.getItem('furnitureCart') || '[]');
 
-// Initialize checkout page
 function initCheckoutPage() {
-    // Check if cart has items
-    const cart = getCart();
-    if (cart.length === 0) {
-        // Redirect to cart if empty
-        window.location.href = 'cart.html';
-        return;
-    }
+    if (!getCart().length) return window.location.href = 'cart.html';
 
-    // Display order summary
     displayOrderSummary();
-
-    // Setup form validation
     setupFormValidation();
-
-    // Handle form submission
-    const form = document.getElementById('checkout-form');
-    form.addEventListener('submit', handleFormSubmit);
+    document.getElementById('checkout-form').addEventListener('submit', handleFormSubmit);
 }
 
-// Display order summary
 function displayOrderSummary() {
-    const cart = getCart();
     const container = document.getElementById('checkout-items');
-
     if (!container) return;
 
-    // Create order items HTML
-    const itemsHTML = cart.map(item => {
+    const cart = getCart();
+    container.innerHTML = cart.map(item => {
         const price = item.discount_price || item.price;
-        const total = price * item.quantity;
         return `
             <div class="order-item">
                 <div class="order-item-image">
@@ -44,144 +27,64 @@ function displayOrderSummary() {
                     <div class="order-item-meta">${item.category}</div>
                     <div class="order-item-price">
                         <span class="order-item-quantity">Qty: ${item.quantity}</span>
-                        <span class="order-item-total">$${total.toFixed(2)}</span>
+                        <span class="order-item-total">$${(price * item.quantity).toFixed(2)}</span>
                     </div>
                 </div>
             </div>
         `;
     }).join('');
 
-    container.innerHTML = itemsHTML;
-
-    // Calculate totals
-    const subtotal = cart.reduce((sum, item) => {
-        const price = item.discount_price || item.price;
-        return sum + (price * item.quantity);
-    }, 0);
-
+    const subtotal = cart.reduce((sum, item) => sum + ((item.discount_price || item.price) * item.quantity), 0);
     document.getElementById('checkout-subtotal').textContent = `$${subtotal.toFixed(2)}`;
     document.getElementById('checkout-total').textContent = `$${subtotal.toFixed(2)}`;
 }
 
-// Setup form validation
 function setupFormValidation() {
-    const form = document.getElementById('checkout-form');
-    const inputs = form.querySelectorAll('input[required], select[required]');
-
-    inputs.forEach(input => {
-        // Validate on blur
+    document.getElementById('checkout-form').querySelectorAll('input[required], select[required]').forEach(input => {
         input.addEventListener('blur', () => validateField(input));
-        
-        // Clear error on input
-        input.addEventListener('input', () => {
-            if (input.classList.contains('error')) {
-                clearError(input);
-            }
-        });
+        input.addEventListener('input', () => input.classList.contains('error') && clearError(input));
     });
 }
 
-// Validate individual field
 function validateField(field) {
     const value = field.value.trim();
-    const fieldName = field.name;
     let errorMessage = '';
 
-    // Check if required field is empty
-    if (field.hasAttribute('required') && !value) {
-        errorMessage = 'This field is required';
-    }
-    // Email validation
-    else if (field.type === 'email' && value) {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(value)) {
-            errorMessage = 'Please enter a valid email address';
-        }
-    }
-    // Phone validation
-    else if (field.type === 'tel' && value) {
-        const phoneRegex = /^[\+]?[(]?[0-9]{1,4}[)]?[-\s\.]?[(]?[0-9]{1,4}[)]?[-\s\.]?[0-9]{1,9}$/;
-        if (!phoneRegex.test(value.replace(/[\s\-\(\)]/g, ''))) {
-            errorMessage = 'Please enter a valid phone number';
-        }
-    }
-    // Minimum length validation
-    else if (field.hasAttribute('minlength')) {
-        const minLength = parseInt(field.getAttribute('minlength'));
-        if (value.length < minLength) {
-            errorMessage = `Must be at least ${minLength} characters`;
-        }
-    }
-    // Pattern validation
-    else if (field.hasAttribute('pattern') && value) {
-        const pattern = new RegExp(field.getAttribute('pattern'));
-        if (!pattern.test(value)) {
-            errorMessage = 'Invalid format';
-        }
-    }
-    // Select validation
-    else if (field.tagName === 'SELECT' && !value) {
-        errorMessage = 'Please select an option';
-    }
+    if (field.hasAttribute('required') && !value) errorMessage = 'This field is required';
+    else if (field.type === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) errorMessage = 'Please enter a valid email address';
+    else if (field.type === 'tel' && value && !/^[\+]?[(]?[0-9]{1,4}[)]?[-\s\.]?[(]?[0-9]{1,4}[)]?[-\s\.]?[0-9]{1,9}$/.test(value.replace(/[\s\-\(\)]/g, ''))) errorMessage = 'Please enter a valid phone number';
+    else if (field.hasAttribute('minlength') && value.length < parseInt(field.getAttribute('minlength'))) errorMessage = `Must be at least ${field.getAttribute('minlength')} characters`;
+    else if (field.hasAttribute('pattern') && value && !new RegExp(field.getAttribute('pattern')).test(value)) errorMessage = 'Invalid format';
+    else if (field.tagName === 'SELECT' && !value) errorMessage = 'Please select an option';
 
-    if (errorMessage) {
-        showError(field, errorMessage);
-        return false;
-    } else {
-        clearError(field);
-        return true;
-    }
+    return errorMessage ? (showError(field, errorMessage), false) : (clearError(field), true);
 }
 
-// Show error message
 function showError(field, message) {
     field.classList.add('error');
-    const errorElement = field.parentElement.querySelector('.error-message');
-    if (errorElement) {
-        errorElement.textContent = message;
-    }
+    const errorEl = field.parentElement.querySelector('.error-message');
+    errorEl && (errorEl.textContent = message);
 }
 
-// Clear error message
 function clearError(field) {
     field.classList.remove('error');
-    const errorElement = field.parentElement.querySelector('.error-message');
-    if (errorElement) {
-        errorElement.textContent = '';
-    }
+    const errorEl = field.parentElement.querySelector('.error-message');
+    errorEl && (errorEl.textContent = '');
 }
 
-// Validate entire form
 function validateForm(form) {
-    let isValid = true;
-    const inputs = form.querySelectorAll('input[required], select[required]');
-
-    inputs.forEach(input => {
-        if (!validateField(input)) {
-            isValid = false;
-        }
-    });
-
-    return isValid;
+    return Array.from(form.querySelectorAll('input[required], select[required]')).every(validateField);
 }
 
-// Handle form submission
 function handleFormSubmit(e) {
     e.preventDefault();
-
     const form = e.target;
     
-    // Validate form
     if (!validateForm(form)) {
-        // Scroll to first error
-        const firstError = form.querySelector('.error');
-        if (firstError) {
-            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
+        form.querySelector('.error')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
     }
 
-    // Collect form data
     const formData = new FormData(form);
     orderData = {
         fullName: formData.get('fullName'),
@@ -195,75 +98,34 @@ function handleFormSubmit(e) {
         notes: formData.get('notes') || 'None',
         items: getCart(),
         orderDate: new Date().toISOString(),
-        orderNumber: generateOrderNumber()
+        orderNumber: 'FN' + Date.now() + Math.floor(Math.random() * 1000)
     };
 
-    // Disable submit button
     const submitBtn = document.getElementById('place-order-btn');
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
 
-    // Simulate API call delay
-    setTimeout(() => {
-        processOrder();
-    }, 1500);
+    setTimeout(processOrder, 1500);
 }
 
-// Generate random order number
-function generateOrderNumber() {
-    return 'FN' + Date.now() + Math.floor(Math.random() * 1000);
-}
-
-// Process order
 function processOrder() {
-    console.log('Order Data:', orderData);
-
-    // Clear cart
     localStorage.removeItem('furnitureCart');
-
-    // Show success modal
     showSuccessModal();
-
-    // Update cart count
-    if (typeof updateCartCount === 'function') {
-        updateCartCount();
-    }
+    typeof updateCartCount === 'function' && updateCartCount();
 }
 
-// Show success modal
 function showSuccessModal() {
-    const modal = document.getElementById('success-modal');
-    const customerName = document.getElementById('customer-name');
-    const customerEmail = document.getElementById('customer-email');
-    const orderNumber = document.getElementById('order-number');
-
-    // Populate modal with customer info
-    customerName.textContent = orderData.fullName;
-    customerEmail.textContent = orderData.email;
-    orderNumber.textContent = orderData.orderNumber;
-
-    // Show modal
-    modal.classList.add('show');
-
-    // Confetti effect (optional - just a console log)
-    console.log('🎉 Order placed successfully!');
-    console.log('Order Number:', orderData.orderNumber);
-    console.log('Customer:', orderData.fullName);
-    console.log('Email:', orderData.email);
+    document.getElementById('customer-name').textContent = orderData.fullName;
+    document.getElementById('customer-email').textContent = orderData.email;
+    document.getElementById('order-number').textContent = orderData.orderNumber;
+    document.getElementById('success-modal').classList.add('show');
+    console.log('🎉 Order placed!', orderData.orderNumber);
 }
 
-// Get cart from localStorage
-function getCart() {
-    const cartData = localStorage.getItem('furnitureCart');
-    return cartData ? JSON.parse(cartData) : [];
-}
-
-// Update cart count badge
 function updateCartCount() {
-    const cart = getCart();
     const cartCountEl = document.getElementById('cart-count');
     if (cartCountEl) {
-        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const totalItems = getCart().reduce((sum, item) => sum + item.quantity, 0);
         cartCountEl.textContent = totalItems;
         cartCountEl.style.display = totalItems > 0 ? 'inline-block' : 'none';
     }
