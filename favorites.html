@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorites - Furniture</title>
+    <link rel="stylesheet" href="Styles/global style.css">
+    <link rel="stylesheet" href="Styles/favorites.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="container">
+            <div class="logo">
+                <h1>Furniture &trade;</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <div class="icons">
+                <a href="favorites.html" class="active"><i class="fa-solid fa-heart"></i> Love <span id="favorites-count" class="cart-badge">0</span></a>
+                <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> Cart <span id="cart-count" class="cart-badge">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="favorites-page">
+            <div class="favorites-header">
+                <h1 class="page-title">
+                    <i class="fa-solid fa-heart"></i> My Favorites
+                </h1>
+                <p class="favorites-subtitle">Your wish list of loved products</p>
+            </div>
+
+            <!-- Empty state -->
+            <div id="empty-favorites" class="empty-state" style="display: none;">
+                <div class="empty-icon">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <h2>No Favorites Yet</h2>
+                <p>Start adding products to your wish list by clicking the heart icon on any product.</p>
+                <a href="products.html" class="btn-primary">
+                    <i class="fa-solid fa-shopping-bag"></i> Browse Products
+                </a>
+            </div>
+
+            <!-- Favorites Grid -->
+            <div id="favorites-container" class="favorites-grid">
+                <!-- Favorites will be loaded here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Load JavaScript -->
+    <script src="Scripts/script.js"></script>
+    <script src="Scripts/favorites.js"></script>
+    <script>
+        // Initialize favorites page when DOM loads
+        document.addEventListener('DOMContentLoaded', () => {
+            displayFavoritesPage();
+            updateCartCount();
+            updateFavoritesCount();
+        });
+    </script>
+</body>
+</html>

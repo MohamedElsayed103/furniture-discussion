@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Furniture</title>
+    <link rel="stylesheet" href="Styles/global style.css">
+    <link rel="stylesheet" href="Styles/checkout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="container">
+            <div class="logo">
+                <h1>Furniture &trade;</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <div class="icons">
+                <a href="favorites.html"><i class="fa-solid fa-heart"></i> Love <span id="favorites-count" class="cart-badge">0</span></a>
+                <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> Cart <span id="cart-count" class="cart-badge">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="checkout-page">
+            <!-- Page Header -->
+            <div class="checkout-header">
+                <h1 class="page-title">
+                    <i class="fa-solid fa-credit-card"></i> Checkout
+                </h1>
+                <div class="checkout-steps">
+                    <div class="step active">
+                        <i class="fa-solid fa-shopping-cart"></i>
+                        <span>Cart</span>
+                    </div>
+                    <div class="step-divider"></div>
+                    <div class="step active">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        <span>Details</span>
+                    </div>
+                    <div class="step-divider"></div>
+                    <div class="step">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>Complete</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checkout Content -->
+            <div class="checkout-content">
+                <!-- Customer Information Form -->
+                <div class="checkout-form-section">
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-user"></i> Customer Information
+                    </h2>
+                    
+                    <form id="checkout-form" novalidate>
+                        <!-- Contact Information -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">Contact Details</h3>
+                            
+                            <div class="form-group">
+                                <label for="full-name">
+                                    Full Name <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="full-name" 
+                                    name="fullName" 
+                                    placeholder="John Doe"
+                                    required
+                                    minlength="3"
+                                >
+                                <span class="error-message"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">
+                                    Email Address <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    placeholder="john.doe@example.com"
+                                    required
+                                >
+                                <span class="error-message"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">
+                                    Phone Number <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="tel" 
+                                    id="phone" 
+                                    name="phone" 
+                                    placeholder="+1 (555) 123-4567"
+                                    required
+                                    pattern="[\+]?[0-9\s\-\(\)]+"
+                                >
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+
+                        <!-- Shipping Address -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">Shipping Address</h3>
+                            
+                            <div class="form-group">
+                                <label for="address">
+                                    Street Address <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="address" 
+                                    name="address" 
+                                    placeholder="123 Main Street, Apt 4B"
+                                    required
+                                    minlength="5"
+                                >
+                                <span class="error-message"></span>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">
+                                        City <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="city" 
+                                        name="city" 
+                                        placeholder="New York"
+                                        required
+                                    >
+                                    <span class="error-message"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="state">
+                                        State/Province <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="state" 
+                                        name="state" 
+                                        placeholder="NY"
+                                        required
+                                    >
+                                    <span class="error-message"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="zip">
+                                        ZIP/Postal Code <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="zip" 
+                                        name="zip" 
+                                        placeholder="10001"
+                                        required
+                                        pattern="[0-9A-Za-z\s\-]+"
+                                    >
+                                    <span class="error-message"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="country">
+                                        Country <span class="required">*</span>
+                                    </label>
+                                    <select id="country" name="country" required>
+                                        <option value="">Select Country</option>
+                                        <option value="US">United States</option>
+                                        <option value="CA">Canada</option>
+                                        <option value="UK">United Kingdom</option>
+                                        <option value="AU">Australia</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <span class="error-message"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Notes -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">Additional Information</h3>
+                            
+                            <div class="form-group">
+                                <label for="notes">
+                                    Order Notes (Optional)
+                                </label>
+                                <textarea 
+                                    id="notes" 
+                                    name="notes" 
+                                    rows="4"
+                                    placeholder="Any special instructions for delivery..."
+                                ></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <a href="cart.html" class="btn-secondary">
+                                <i class="fa-solid fa-arrow-left"></i> Back to Cart
+                            </a>
+                            <button type="submit" class="btn-primary" id="place-order-btn">
+                                <i class="fa-solid fa-check-circle"></i> Place Order
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary-section">
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-receipt"></i> Order Summary
+                    </h2>
+                    
+                    <div class="order-items" id="checkout-items">
+                        <!-- Order items will be loaded here -->
+                    </div>
+
+                    <div class="order-totals">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="checkout-subtotal">$0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Shipping:</span>
+                            <span class="shipping-free">Free</span>
+                        </div>
+                        <hr class="total-divider">
+                        <div class="total-row total-final">
+                            <span>Total:</span>
+                            <span id="checkout-total">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="secure-checkout">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Secure Checkout</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">
+                <i class="fa-solid fa-check-circle"></i>
+            </div>
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for your purchase, <span id="customer-name"></span>!</p>
+            <p class="order-details">
+                Order confirmation has been sent to <strong id="customer-email"></strong>
+            </p>
+            <div class="order-number">
+                Order #<span id="order-number"></span>
+            </div>
+            <div class="modal-actions">
+                <a href="index.html" class="btn-primary">
+                    <i class="fa-solid fa-home"></i> Back to Home
+                </a>
+                <a href="products.html" class="btn-secondary">
+                    <i class="fa-solid fa-shopping-bag"></i> Continue Shopping
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load JavaScript -->
+    <script src="Scripts/script.js"></script>
+    <script src="Scripts/checkout.js"></script>
+    <script>
+        // Initialize checkout page when DOM loads
+        document.addEventListener('DOMContentLoaded', () => {
+            initCheckoutPage();
+            updateCartCount();
+            updateFavoritesCount();
+        });
+    </script>
+</body>
+</html>

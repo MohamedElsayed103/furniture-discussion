@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Furniture</title>
+    <link rel="stylesheet" href="Styles/global style.css">
+    <link rel="stylesheet" href="Styles/cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="container">
+            <div class="logo">
+                <h1>Furniture &trade;</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Shop</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <div class="icons">
+                <a href="favorites.html"><i class="fa-solid fa-heart"></i> Love <span id="favorites-count" class="cart-badge">0</span></a>
+                <a href="cart.html" class="active"><i class="fa-solid fa-cart-shopping"></i> Cart <span id="cart-count" class="cart-badge">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="cart-page">
+            <h1 class="page-title">Shopping Cart</h1>
+            
+            <!-- Cart Content -->
+            <div class="cart-content">
+                <!-- Cart Items -->
+                <div class="cart-items-section">
+                    <div id="cart-items-container">
+                        <!-- Cart items will be loaded here dynamically -->
+                    </div>
+                </div>
+
+                <!-- Cart Summary -->
+                <div class="cart-summary">
+                    <h2>Order Summary</h2>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="cart-subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span id="cart-shipping">Free</span>
+                    </div>
+                    <hr class="summary-divider">
+                    <div class="summary-row summary-total">
+                        <span>Total:</span>
+                        <span id="cart-total">$0.00</span>
+                    </div>
+                    <a href="checkout.html" class="checkout-btn" id="checkout-btn">
+                        <i class="fa-solid fa-credit-card"></i> Proceed to Checkout
+                    </a>
+                    <a href="products.html" class="continue-shopping">
+                        <i class="fa-solid fa-arrow-left"></i> Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load JavaScript -->
+    <script src="Scripts/script.js"></script>
+    <script src="Scripts/cart.js"></script>
+    <script>
+        // Initialize cart page when DOM loads
+        document.addEventListener('DOMContentLoaded', () => {
+            initCartPage();
+            updateCartCount();
+            updateFavoritesCount();
+        });
+    </script>
+   
+</body>
+</html>

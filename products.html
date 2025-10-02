@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Furniture</title>
+    <link rel="stylesheet" href="Styles/global style.css">
+    <link rel="stylesheet" href="Styles/products.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="container">
+            <div class="logo">
+                <h1>Furniture &trade;</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <div class="icons">
+                <a href="favorites.html"><i class="fa-solid fa-heart"></i> Love <span id="favorites-count" class="cart-badge">0</span></a>
+                <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> Cart <span id="cart-count" class="cart-badge">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="products-page">
+            <h1 class="page-title">Our Products</h1>
+            
+            <!-- Filters and Sort Section -->
+            <div class="filters-section">
+                <div class="filter-group search-group">
+                    <label for="search-input">
+                        <i class="fa-solid fa-magnifying-glass"></i> Search:
+                    </label>
+                    <input type="text" id="search-input" class="search-input" placeholder="Search products by name...">
+                </div>
+
+                <div class="filter-group">
+                    <label for="category-filter">
+                        <i class="fa-solid fa-filter"></i> Category:
+                    </label>
+                    <select id="category-filter" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="sofa">Sofa</option>
+                        <option value="chair">Chair</option>
+                        <option value="stool">Stool</option>
+                        <option value="table">Table</option>
+                        <option value="desk">Desk</option>
+                        <option value="kitchen">Kitchen</option>
+                        <option value="vanitory">Vanitory</option>
+                        <option value="matress">Matress</option>
+                        <option value="mirror">Mirror</option>
+                        <option value="wardrove">Wardrove</option>
+                        <option value="lamp">Lamp</option>
+                        <option value="tv table">TV Table</option>
+                        <option value="garden">Garden</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sort-select">
+                        <i class="fa-solid fa-sort"></i> Sort by:
+                    </label>
+                    <select id="sort-select" class="filter-select">
+                        <option value="default">Default</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name-asc">Name: A to Z</option>
+                        <option value="name-desc">Name: Z to A</option>
+                    </select>
+                </div>
+
+                <div class="results-info">
+                    <p id="results-count">Showing <strong>0</strong> products</p>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="all-products-container">
+                <!-- Products will be loaded here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Load JavaScript -->
+    <script src="Scripts/script.js"></script>
+    <script src="Scripts/products.js"></script>
+    <script>
+        // Initialize products page when DOM loads
+        document.addEventListener('DOMContentLoaded', () => {
+            initProductsPage();
+            updateCartCount();
+            updateFavoritesCount();
+        });
+    </script>
+   
+</body>
+</html>
