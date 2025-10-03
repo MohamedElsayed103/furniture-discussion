@@ -41,54 +41,6 @@ function initScrollToTop() {
     });
 }
 
-// Toast Notification System
-let toastCount = 0;
-
-function showToast(title, message, type = 'success', duration = 4000) {
-    const toastContainer = document.querySelector('.toast-container') || (() => {
-        const container = document.createElement('div');
-        container.className = 'toast-container';
-        document.body.appendChild(container);
-        return container;
-    })();
-
-    const icons = {
-        success: 'fa-check-circle',
-        error: 'fa-exclamation-circle',
-        warning: 'fa-exclamation-triangle',
-        info: 'fa-info-circle'
-    };
-
-    const toastId = `toast-${++toastCount}`;
-    const toast = document.createElement('div');
-    toast.id = toastId;
-    toast.className = `toast ${type}`;
-    toast.innerHTML = `
-        <div class="toast-icon"><i class="fa-solid ${icons[type] || icons.success}"></i></div>
-        <div class="toast-content">
-            <div class="toast-title">${title}</div>
-            <div class="toast-message">${message}</div>
-        </div>
-        <button class="toast-close" onclick="closeToast('${toastId}')"><i class="fa-solid fa-times"></i></button>
-        <div class="toast-progress"></div>
-    `;
-
-    toastContainer.appendChild(toast);
-    setTimeout(() => toast.classList.add('show'), 10);
-    toast.dataset.timeoutId = setTimeout(() => closeToast(toastId), duration);
-    
-    return toastId;
-}
-
-function closeToast(toastId) {
-    const toast = document.getElementById(toastId);
-    if (!toast) return;
-    
-    clearTimeout(parseInt(toast.dataset.timeoutId));
-    toast.classList.remove('show');
-    setTimeout(() => toast.parentNode?.removeChild(toast), 300);
-}
-
 // Global cache for all products
 let productsCache = null;
 let isFetchingProducts = false;
@@ -150,8 +102,8 @@ function createProductCard(product) {
                     <div class="price-container">
                         <span class="product-price">$${product.price ? product.price.toFixed(2) : '0.00'}</span>
                     </div>
-                    <button class="add-to-cart-btn" data-id="${product.id}">
-                        <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                    <button class="add-to-cart-btn" data-id="${product.id}" title="Add to cart">
+                        <i class="fa-solid fa-cart-shopping"></i>
                     </button>
                 </div>
             </div>
@@ -201,18 +153,15 @@ async function initProducts(containerId = 'products-container', productsLimit = 
 // Add to cart function
 function addToCart(productId, products) {
     const product = products.find(p => p.id === productId);
-    if (!product) return showToast('Error', 'Product not found!', 'error');
+    if (!product) return;
 
     const cart = JSON.parse(localStorage.getItem('furnitureCart') || '[]');
     const exists = cart.some(item => item.id === productId);
 
-    if (exists) {
-        showToast('Already Added', `${product.name} - Already in cart! You can change quantity in the cart page.`, 'info');
-    } else {
+    if (!exists) {
         cart.push({ ...product, quantity: 1 });
         localStorage.setItem('furnitureCart', JSON.stringify(cart));
         typeof updateCartCount === 'function' && updateCartCount();
-        showToast('Cart Updated', `${product.name} - Added to cart successfully!`, 'success');
     }
 }
 
@@ -224,18 +173,16 @@ function getFavorites() {
 
 function addToFavorites(productId, products) {
     const product = products.find(p => p.id === productId);
-    if (!product) return showToast('Error', 'Product not found!', 'error'), false;
+    if (!product) return false;
 
     const favorites = getFavorites();
     if (favorites.some(fav => fav.id === productId)) {
-        showToast('Already Added', `${product.name} is already in your favorites!`, 'info');
         return false;
     }
 
     favorites.push({ id: product.id, name: product.name, category: product.category, price: product.price, image_path: product.image_path, description: product.description });
     localStorage.setItem('furnitureFavorites', JSON.stringify(favorites));
     typeof updateFavoritesCount === 'function' && updateFavoritesCount();
-    showToast('Added to Favorites', `${product.name} has been added to your favorites!`, 'success');
     return true;
 }
 
@@ -245,7 +192,6 @@ function removeFromFavorites(productId) {
     
     localStorage.setItem('furnitureFavorites', JSON.stringify(favorites.filter(fav => fav.id !== productId)));
     typeof updateFavoritesCount === 'function' && updateFavoritesCount();
-    showToast('Removed from Favorites', `${productName} has been removed from your favorites!`, 'info');
     return true;
 }
 
@@ -301,7 +247,7 @@ function createCategoryCard(category, imageUrl) {
                 <img src="${imageUrl || `https://via.placeholder.com/300x300?text=${encodeURIComponent(displayName)}`}" alt="${displayName}" loading="lazy">
                 <div class="category-overlay">
                     <h3 class="category-name">${displayName}</h3>
-                    <p class="category-cta">Shop Now <i class="fa-solid fa-arrow-right"></i></p>
+                    <p class="category-cta">Shop Now</p>
                 </div>
             </div>
         </div>

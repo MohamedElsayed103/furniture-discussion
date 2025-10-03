@@ -15,7 +15,6 @@ function displayCartItems() {
     if (!cart.length) {
         container.innerHTML = `
             <div class="empty-cart">
-                <div class="empty-cart-icon"><i class="fa-solid fa-cart-shopping"></i></div>
                 <h2>Your cart is empty</h2>
                 <p>Add some items to your cart to get started!</p>
                 <a href="products.html"><i class="fa-solid fa-arrow-left"></i> Start Shopping</a>
@@ -90,8 +89,6 @@ function removeFromCart(productId) {
     displayCartItems();
     updateCartSummary();
     updateCartCount();
-    
-    typeof showToast === 'function' && showToast('Item Removed', `${itemName} has been removed from your cart.`, 'info');
 }
 
 function updateCartSummary() {

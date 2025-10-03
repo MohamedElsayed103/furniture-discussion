@@ -460,19 +460,26 @@ body{
     background: #8B6F47;
     color: #fff;
     border: none;
-    padding: 10px 16px;
-    border-radius: 6px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
     cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    transition: background 0.3s;
+    font-size: 18px;
+    transition: all 0.3s;
     display: flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(139, 111, 71, 0.2);
 }
 
 .add-to-cart-btn:hover {
     background: #6B5535;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(139, 111, 71, 0.3);
+}
+
+.add-to-cart-btn:active {
+    transform: scale(0.95);
 }
 
 .loading, .no-products {
