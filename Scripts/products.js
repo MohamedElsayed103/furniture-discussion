@@ -1,10 +1,9 @@
-// Products Page JavaScript
 let filteredProducts = [];
 const getCart = () => JSON.parse(localStorage.getItem('furnitureCart') || '[]');
 
 async function initProductsPage() {
     const container = document.getElementById('all-products-container');
-    if (!container) return console.error('Products container not found');
+    if (!container) return;
 
     const categoryFilter = document.getElementById('category-filter');
     const urlCategory = new URLSearchParams(window.location.search).get('category');
@@ -34,18 +33,13 @@ async function applyFiltersAndSort() {
 
     container.innerHTML = '<div class="loading">Loading products...</div>';
 
-    try {
-        const allProds = await fetchProducts();
-        filteredProducts = selectedCategory === 'all' 
-            ? allProds 
-            : allProds.filter(p => (p.category || '').toLowerCase().trim() === selectedCategory.toLowerCase().trim());
-        
-        if (searchQuery) {
-            filteredProducts = filteredProducts.filter(p => (p.name || '').toLowerCase().includes(searchQuery));
-        }
-    } catch (error) {
-        console.error('❌ Error in applyFiltersAndSort:', error);
-        filteredProducts = [];
+    const allProds = await fetchProducts();
+    filteredProducts = selectedCategory === 'all' 
+        ? allProds 
+        : allProds.filter(p => (p.category || '').toLowerCase().trim() === selectedCategory.toLowerCase().trim());
+    
+    if (searchQuery) {
+        filteredProducts = filteredProducts.filter(p => (p.name || '').toLowerCase().includes(searchQuery));
     }
 
     const sortFunctions = {

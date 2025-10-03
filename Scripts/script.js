@@ -1,4 +1,3 @@
-// ===== MOBILE NAVIGATION =====
 document.addEventListener('DOMContentLoaded', () => {
     const hamburger = document.getElementById('hamburger');
     const navMenu = document.getElementById('navMenu');
@@ -19,29 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
     
     navMenu.addEventListener('click', (e) => e.target === navMenu && closeMenu());
     navMenu.querySelectorAll('.nav-links a, .icons a').forEach(link => link.addEventListener('click', closeMenu));
-    
-    // Scroll to Top Button
-    initScrollToTop();
 });
 
-// ===== SCROLL TO TOP BUTTON =====
-function initScrollToTop() {
-    const scrollBtn = document.createElement('button');
-    scrollBtn.className = 'scroll-to-top';
-    scrollBtn.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
-    scrollBtn.setAttribute('aria-label', 'Scroll to top');
-    document.body.appendChild(scrollBtn);
-
-    window.addEventListener('scroll', () => {
-        scrollBtn.classList.toggle('show', window.scrollY > 300);
-    });
-
-    scrollBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-}
-
-// Global cache for all products
 let productsCache = null;
 let isFetchingProducts = false;
 
@@ -53,54 +31,44 @@ async function fetchProducts() {
         return productsCache || [];
     }
     
-    try {
-        isFetchingProducts = true;
-        const limit = 100;
-        let allProducts = [], offset = 0, hasMore = true;
-        
-        while (hasMore) {
-            const response = await fetch(`https://furniture-api.fly.dev/v1/products?limit=${limit}&offset=${offset}`);
-            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-            
-            const products = (await response.json()).data || [];
-            if (products.length) {
-                allProducts = allProducts.concat(products);
-                offset += limit;
-                hasMore = products.length === limit;
-            } else {
-                hasMore = false;
-            }
+    isFetchingProducts = true;
+    const limit = 100;
+    let allProducts = [], offset = 0, hasMore = true;
+    
+    while (hasMore) {
+        const response = await fetch(`https://furniture-api.fly.dev/v1/products?limit=${limit}&offset=${offset}`);
+        const products = (await response.json()).data || [];
+        if (products.length) {
+            allProducts = allProducts.concat(products);
+            offset += limit;
+            hasMore = products.length === limit;
+        } else {
+            hasMore = false;
         }
-        
-        productsCache = allProducts;
-        console.log(`✅ Fetched ${allProducts.length} products`);
-        return allProducts;
-    } catch (error) {
-        console.error('❌ Error fetching products:', error);
-        return [];
-    } finally {
-        isFetchingProducts = false;
     }
+    
+    productsCache = allProducts;
+    isFetchingProducts = false;
+    return allProducts;
 }
 
-// Create HTML card for a single product
 function createProductCard(product) {
     const isFavorite = getFavorites().some(fav => fav.id === product.id);
     return `
         <div class="product-card" data-product-id="${product.id}">
             <div class="product-image">
-                <img src="${product.image_path || 'https://via.placeholder.com/300x300?text=No+Image'}" alt="${product.name || 'Unnamed Product'}" loading="lazy">
-                <span class="product-category">${product.category || 'Uncategorized'}</span>
-                <button class="favorite-btn ${isFavorite ? 'active' : ''}" data-id="${product.id}" title="${isFavorite ? 'Remove from favorites' : 'Add to favorites'}">
+                <img src="${product.image_path}" alt="${product.name}>
+                <span class="product-category">${product.category }</span>
+                <button class="favorite-btn ${isFavorite ? 'active' : ''}" data-id="${product.id}"}">
                     <i class="fa-${isFavorite ? 'solid' : 'regular'} fa-heart"></i>
                 </button>
             </div>
             <div class="product-info">
-                <h3 class="product-name">${product.name || 'Unnamed Product'}</h3>
-                <p class="product-description">${product.description || 'No description available'}</p>
+                <h3 class="product-name">${product.name }</h3>
+                <p class="product-description">${product.description}</p>
                 <div class="product-footer">
                     <div class="price-container">
-                        <span class="product-price">$${product.price ? product.price.toFixed(2) : '0.00'}</span>
+                        <span class="product-price">$${product.price}</span>
                     </div>
                     <button class="add-to-cart-btn" data-id="${product.id}" title="Add to cart">
                         <i class="fa-solid fa-cart-shopping"></i>
@@ -111,15 +79,13 @@ function createProductCard(product) {
     `;
 }
 
-// Display products with a limit
 function displayProducts(products, limit = 8) {
     return products.slice(0, limit).map(createProductCard).join('');
 }
 
-// Initialize and render products on the page
 async function initProducts(containerId = 'products-container', productsLimit = 8) {
     const container = document.getElementById(containerId);
-    if (!container) return console.error(`❌ Container "${containerId}" not found`);
+    if (!container) return;
 
     container.innerHTML = '<div class="loading">Loading products...</div>';
     const products = await fetchProducts();
@@ -131,12 +97,10 @@ async function initProducts(containerId = 'products-container', productsLimit = 
 
     container.innerHTML = displayProducts(products, productsLimit);
 
-    // Add to Cart listeners
     container.querySelectorAll('.add-to-cart-btn').forEach(btn => 
         btn.addEventListener('click', (e) => addToCart(e.currentTarget.getAttribute('data-id'), products))
     );
     
-    // Favorite listeners
     container.querySelectorAll('.favorite-btn').forEach(btn => 
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -150,7 +114,6 @@ async function initProducts(containerId = 'products-container', productsLimit = 
     );
 }
 
-// Add to cart function
 function addToCart(productId, products) {
     const product = products.find(p => p.id === productId);
     if (!product) return;
@@ -164,8 +127,6 @@ function addToCart(productId, products) {
         typeof updateCartCount === 'function' && updateCartCount();
     }
 }
-
-// ===== FAVORITES FUNCTIONS =====
 
 function getFavorites() {
     return JSON.parse(localStorage.getItem('furnitureFavorites') || '[]');
@@ -210,33 +171,25 @@ function updateFavoritesCount() {
     }
 }
 
-// Categories list
 const categories = ['sofa', 'chair', 'stool', 'table', 'desk', 'kitchen', 'vanitory', 'matress', 'mirror', 'wardrove', 'lamp', 'tv table'];
 
 async function fetchProductsByCategory(category) {
-    try {
-        const limit = 100;
-        let allProducts = [], offset = 0, hasMore = true;
-        
-        while (hasMore) {
-            const response = await fetch(`https://furniture-api.fly.dev/v1/products?category=${encodeURIComponent(category)}&limit=${limit}&offset=${offset}`);
-            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-            
-            const products = (await response.json()).data || [];
-            if (products.length) {
-                allProducts = allProducts.concat(products);
-                offset += limit;
-                hasMore = products.length === limit;
-            } else {
-                hasMore = false;
-            }
+    const limit = 100;
+    let allProducts = [], offset = 0, hasMore = true;
+    
+    while (hasMore) {
+        const response = await fetch(`https://furniture-api.fly.dev/v1/products?category=${encodeURIComponent(category)}&limit=${limit}&offset=${offset}`);
+        const products = (await response.json()).data || [];
+        if (products.length) {
+            allProducts = allProducts.concat(products);
+            offset += limit;
+            hasMore = products.length === limit;
+        } else {
+            hasMore = false;
         }
-        
-        return allProducts;
-    } catch (error) {
-        console.error(`Error fetching ${category}:`, error);
-        return [];
     }
+    
+    return allProducts;
 }
 
 function createCategoryCard(category, imageUrl) {
@@ -256,7 +209,7 @@ function createCategoryCard(category, imageUrl) {
 
 async function initCategories(containerId = 'categories-container') {
     const container = document.getElementById(containerId);
-    if (!container) return console.error(`Container "${containerId}" not found`);
+    if (!container) return;
 
     container.innerHTML = '<div class="loading">Loading categories...</div>';
 
@@ -271,7 +224,6 @@ async function initCategories(containerId = 'categories-container') {
     );
 }
 
-// Export functions for use in other files if needed
 typeof module !== 'undefined' && module.exports && (module.exports = {
     fetchProducts, createProductCard, displayProducts, initProducts,
     fetchProductsByCategory, createCategoryCard, initCategories, categories

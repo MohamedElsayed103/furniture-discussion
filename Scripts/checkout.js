@@ -1,4 +1,3 @@
-// Checkout Page JavaScript
 let orderData = {};
 const getCart = () => JSON.parse(localStorage.getItem('furnitureCart') || '[]');
 
@@ -119,7 +118,6 @@ function showSuccessModal() {
     document.getElementById('customer-email').textContent = orderData.email;
     document.getElementById('order-number').textContent = orderData.orderNumber;
     document.getElementById('success-modal').classList.add('show');
-    console.log('🎉 Order placed!', orderData.orderNumber);
 }
 
 function updateCartCount() {

@@ -1,4 +1,3 @@
-// Favorites Page JavaScript
 const getCart = () => JSON.parse(localStorage.getItem('furnitureCart') || '[]');
 
 function displayFavoritesPage() {

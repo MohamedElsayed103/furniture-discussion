@@ -1,4 +1,3 @@
-// Cart Page JavaScript
 const getCart = () => JSON.parse(localStorage.getItem('furnitureCart') || '[]');
 const saveCart = (cart) => localStorage.setItem('furnitureCart', JSON.stringify(cart));
 
@@ -9,7 +8,7 @@ function initCartPage() {
 
 function displayCartItems() {
     const container = document.getElementById('cart-items-container');
-    if (!container) return console.error('Cart items container not found');
+    if (!container) return;
 
     const cart = getCart();
     if (!cart.length) {
